@@ -4,6 +4,7 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 
 class CVProfile extends Model
 {
@@ -37,5 +38,45 @@ class CVProfile extends Model
             'created_at' => 'datetime',
             'updated_at' => 'datetime',
         ];
+    }
+
+    public function experiences(): BelongsToMany
+    {
+        return $this->belongsToMany(
+            Experience::class,
+            'cv_profile_experiences',
+            'cv_profile_id',
+            'experience_id'
+        )->withTimestamps();
+    }
+
+    public function educations(): BelongsToMany
+    {
+        return $this->belongsToMany(
+            Education::class,
+            'cv_profile_educations',
+            'cv_profile_id',
+            'education_id'
+        )->withTimestamps();
+    }
+
+    public function skills(): BelongsToMany
+    {
+        return $this->belongsToMany(
+            Skill::class,
+            'cv_profile_skills',
+            'cv_profile_id',
+            'skill_id'
+        )->withTimestamps();
+    }
+
+    public function certificates(): BelongsToMany
+    {
+        return $this->belongsToMany(
+            Certificate::class,
+            'cv_profile_certificates',
+            'cv_profile_id',
+            'certificate_id'
+        )->withTimestamps();
     }
 }

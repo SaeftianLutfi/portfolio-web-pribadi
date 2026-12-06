@@ -4,6 +4,7 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 
 class Project extends Model
 {
@@ -40,5 +41,15 @@ class Project extends Model
             'created_at' => 'datetime',
             'updated_at' => 'datetime'
         ];
+    }
+
+    public function skills(): BelongsToMany
+    {
+        return $this->belongsToMany(
+            Skill::class,
+            'project_technologies',
+            'project_id',
+            'skill_id'
+        )->withTimestamps();
     }
 }
