@@ -4,6 +4,7 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 
 class Certificate extends Model
 {
@@ -35,5 +36,15 @@ class Certificate extends Model
             'created_at' => 'datetime',
             'updated_at' => 'datetime',
         ];
+    }
+
+    public function cvProfiles(): BelongsToMany
+    {
+        return $this->belongsToMany(
+            CVProfile::class,
+            'cv_profile_certificates',
+            'certificate_id',
+            'cv_profile_id'
+        )->withTimestamps();
     }
 }
