@@ -13,8 +13,12 @@ return new class extends Migration
     {
         Schema::create('project_technologies', function (Blueprint $table) {
             $table->id();
-            $table->integer('project_id');
-            $table->integer('skill_id');
+            $table->foreignId('project_id')
+                ->constrained('projects')
+                ->cascadeOnDelete();
+            $table->foreignId('skill_id')
+                ->constrained('skills')
+                ->cascadeOnDelete();
             $table->timestamps();
         });
     }
