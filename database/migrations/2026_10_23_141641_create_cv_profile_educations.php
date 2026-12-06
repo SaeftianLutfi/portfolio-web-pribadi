@@ -13,8 +13,12 @@ return new class extends Migration
     {
         Schema::create('cv_profile_educations', function (Blueprint $table) {
             $table->id();
-            $table->integer('cv_profile_id');
-            $table->integer('education_id');
+            $table->foreignId('cv_profile_id')
+                ->constrained('cv_profiles')
+                ->cascadeOnDelete();
+            $table->foreignId('education_id')
+                ->constrained('educations')
+                ->cascadeOnDelete();
             $table->integer('sort_order');
             $table->timestamps();
         });
