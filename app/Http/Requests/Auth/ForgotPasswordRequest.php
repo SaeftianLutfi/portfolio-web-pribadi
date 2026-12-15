@@ -1,12 +1,11 @@
 <?php
 
-namespace App\Http\Requests\Admin;
+namespace App\Http\Requests\Auth;
 
 use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Foundation\Http\FormRequest;
-use Illuminate\Support\Str;
 
-class LoginRequest extends FormRequest
+class ForgotPasswordRequest extends FormRequest
 {
     /**
      * Determine if the user is authorized to make this request.
@@ -14,15 +13,6 @@ class LoginRequest extends FormRequest
     public function authorize(): bool
     {
         return true;
-    }
-
-    protected function prepareForValidation(): void
-    {
-        if (is_string($this->input('email'))) {
-            $this->merge([
-                'email' => Str::lower(trim($this->input('email'))),
-            ]);
-        }
     }
 
     /**
@@ -34,19 +24,30 @@ class LoginRequest extends FormRequest
     {
         return [
             'email' => [
-                'bail',
                 'required',
                 'string',
                 'email',
-                'max:254',
-            ],
-
-            'password' => [
-                'bail',
-                'required',
-                'string',
                 'max:255',
             ],
+        ];
+    }
+
+    public function messages(): array
+    {
+        return [
+            
+            'email.required' => 'Email wajib diisi.',
+            'email.string' => 'Email tidak valid.',
+            'email.email' => 'Format email tidak valid.',
+            'email.max' => 'Email maksimal terdiri dari 255 karakter.',
+
+        ];
+    }
+
+    public function attributes(): array
+    {
+        return [
+            'email' => 'Email',
         ];
     }
 }
